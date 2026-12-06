@@ -1,6 +1,6 @@
-import type { Loan, LoanEquipment, LoanStatus, LoanWithEquipment } from '../models/entities';
-import { DomainError } from '../errors/domain.error';
-import type { LoanRepository } from './loan.repository';
+import type { Loan, LoanEquipment, LoanStatus, LoanWithEquipment } from '../models/entities.js';
+import { DomainError } from '../errors/domain.error.js';
+import type { LoanRepository } from './loan.repository.js';
 
 export class InMemoryLoanRepository implements LoanRepository {
   private readonly loans = new Map<number, Loan>();

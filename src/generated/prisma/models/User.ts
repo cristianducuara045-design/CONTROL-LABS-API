@@ -29,6 +29,7 @@ export type UserMinAggregateOutputType = {
   email: string | null
   nombre: string | null
   rol: string | null
+  passwordHash: string | null
   activo: boolean | null
   createdAt: Date | null
 }
@@ -38,6 +39,7 @@ export type UserMaxAggregateOutputType = {
   email: string | null
   nombre: string | null
   rol: string | null
+  passwordHash: string | null
   activo: boolean | null
   createdAt: Date | null
 }
@@ -47,6 +49,7 @@ export type UserCountAggregateOutputType = {
   email: number
   nombre: number
   rol: number
+  passwordHash: number
   activo: number
   createdAt: number
   _all: number
@@ -58,6 +61,7 @@ export type UserMinAggregateInputType = {
   email?: true
   nombre?: true
   rol?: true
+  passwordHash?: true
   activo?: true
   createdAt?: true
 }
@@ -67,6 +71,7 @@ export type UserMaxAggregateInputType = {
   email?: true
   nombre?: true
   rol?: true
+  passwordHash?: true
   activo?: true
   createdAt?: true
 }
@@ -76,6 +81,7 @@ export type UserCountAggregateInputType = {
   email?: true
   nombre?: true
   rol?: true
+  passwordHash?: true
   activo?: true
   createdAt?: true
   _all?: true
@@ -158,6 +164,7 @@ export type UserGroupByOutputType = {
   email: string
   nombre: string
   rol: string
+  passwordHash: string | null
   activo: boolean
   createdAt: Date
   _count: UserCountAggregateOutputType | null
@@ -188,6 +195,7 @@ export type UserWhereInput = {
   email?: Prisma.StringFilter<"User"> | string
   nombre?: Prisma.StringFilter<"User"> | string
   rol?: Prisma.StringFilter<"User"> | string
+  passwordHash?: Prisma.StringNullableFilter<"User"> | string | null
   activo?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   instructorLoans?: Prisma.LoanListRelationFilter
@@ -200,6 +208,7 @@ export type UserOrderByWithRelationInput = {
   email?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   rol?: Prisma.SortOrder
+  passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   instructorLoans?: Prisma.LoanOrderByRelationAggregateInput
@@ -215,6 +224,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   nombre?: Prisma.StringFilter<"User"> | string
   rol?: Prisma.StringFilter<"User"> | string
+  passwordHash?: Prisma.StringNullableFilter<"User"> | string | null
   activo?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   instructorLoans?: Prisma.LoanListRelationFilter
@@ -227,6 +237,7 @@ export type UserOrderByWithAggregationInput = {
   email?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   rol?: Prisma.SortOrder
+  passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -242,6 +253,7 @@ export type UserScalarWhereWithAggregatesInput = {
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
   nombre?: Prisma.StringWithAggregatesFilter<"User"> | string
   rol?: Prisma.StringWithAggregatesFilter<"User"> | string
+  passwordHash?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   activo?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
@@ -251,6 +263,7 @@ export type UserCreateInput = {
   email: string
   nombre: string
   rol: string
+  passwordHash?: string | null
   activo?: boolean
   createdAt?: Date | string
   instructorLoans?: Prisma.LoanCreateNestedManyWithoutInstructorInput
@@ -263,6 +276,7 @@ export type UserUncheckedCreateInput = {
   email: string
   nombre: string
   rol: string
+  passwordHash?: string | null
   activo?: boolean
   createdAt?: Date | string
   instructorLoans?: Prisma.LoanUncheckedCreateNestedManyWithoutInstructorInput
@@ -275,6 +289,7 @@ export type UserUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   rol?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instructorLoans?: Prisma.LoanUpdateManyWithoutInstructorNestedInput
@@ -287,6 +302,7 @@ export type UserUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   rol?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instructorLoans?: Prisma.LoanUncheckedUpdateManyWithoutInstructorNestedInput
@@ -299,6 +315,7 @@ export type UserCreateManyInput = {
   email: string
   nombre: string
   rol: string
+  passwordHash?: string | null
   activo?: boolean
   createdAt?: Date | string
 }
@@ -308,6 +325,7 @@ export type UserUpdateManyMutationInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   rol?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -317,6 +335,7 @@ export type UserUncheckedUpdateManyInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   rol?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -326,6 +345,7 @@ export type UserCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   rol?: Prisma.SortOrder
+  passwordHash?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -335,6 +355,7 @@ export type UserMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   rol?: Prisma.SortOrder
+  passwordHash?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -344,6 +365,7 @@ export type UserMinOrderByAggregateInput = {
   email?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   rol?: Prisma.SortOrder
+  passwordHash?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -355,6 +377,10 @@ export type UserScalarRelationFilter = {
 
 export type StringFieldUpdateOperationsInput = {
   set?: string
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type BoolFieldUpdateOperationsInput = {
@@ -412,6 +438,7 @@ export type UserCreateWithoutInstructorLoansInput = {
   email: string
   nombre: string
   rol: string
+  passwordHash?: string | null
   activo?: boolean
   createdAt?: Date | string
   guardLoans?: Prisma.LoanCreateNestedManyWithoutGuardInput
@@ -423,6 +450,7 @@ export type UserUncheckedCreateWithoutInstructorLoansInput = {
   email: string
   nombre: string
   rol: string
+  passwordHash?: string | null
   activo?: boolean
   createdAt?: Date | string
   guardLoans?: Prisma.LoanUncheckedCreateNestedManyWithoutGuardInput
@@ -439,6 +467,7 @@ export type UserCreateWithoutGuardLoansInput = {
   email: string
   nombre: string
   rol: string
+  passwordHash?: string | null
   activo?: boolean
   createdAt?: Date | string
   instructorLoans?: Prisma.LoanCreateNestedManyWithoutInstructorInput
@@ -450,6 +479,7 @@ export type UserUncheckedCreateWithoutGuardLoansInput = {
   email: string
   nombre: string
   rol: string
+  passwordHash?: string | null
   activo?: boolean
   createdAt?: Date | string
   instructorLoans?: Prisma.LoanUncheckedCreateNestedManyWithoutInstructorInput
@@ -477,6 +507,7 @@ export type UserUpdateWithoutInstructorLoansInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   rol?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   guardLoans?: Prisma.LoanUpdateManyWithoutGuardNestedInput
@@ -488,6 +519,7 @@ export type UserUncheckedUpdateWithoutInstructorLoansInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   rol?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   guardLoans?: Prisma.LoanUncheckedUpdateManyWithoutGuardNestedInput
@@ -510,6 +542,7 @@ export type UserUpdateWithoutGuardLoansInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   rol?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instructorLoans?: Prisma.LoanUpdateManyWithoutInstructorNestedInput
@@ -521,6 +554,7 @@ export type UserUncheckedUpdateWithoutGuardLoansInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   rol?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instructorLoans?: Prisma.LoanUncheckedUpdateManyWithoutInstructorNestedInput
@@ -532,6 +566,7 @@ export type UserCreateWithoutReportedIncidentsInput = {
   email: string
   nombre: string
   rol: string
+  passwordHash?: string | null
   activo?: boolean
   createdAt?: Date | string
   instructorLoans?: Prisma.LoanCreateNestedManyWithoutInstructorInput
@@ -543,6 +578,7 @@ export type UserUncheckedCreateWithoutReportedIncidentsInput = {
   email: string
   nombre: string
   rol: string
+  passwordHash?: string | null
   activo?: boolean
   createdAt?: Date | string
   instructorLoans?: Prisma.LoanUncheckedCreateNestedManyWithoutInstructorInput
@@ -570,6 +606,7 @@ export type UserUpdateWithoutReportedIncidentsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   rol?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instructorLoans?: Prisma.LoanUpdateManyWithoutInstructorNestedInput
@@ -581,6 +618,7 @@ export type UserUncheckedUpdateWithoutReportedIncidentsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   rol?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instructorLoans?: Prisma.LoanUncheckedUpdateManyWithoutInstructorNestedInput
@@ -641,6 +679,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   email?: boolean
   nombre?: boolean
   rol?: boolean
+  passwordHash?: boolean
   activo?: boolean
   createdAt?: boolean
   instructorLoans?: boolean | Prisma.User$instructorLoansArgs<ExtArgs>
@@ -654,6 +693,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   email?: boolean
   nombre?: boolean
   rol?: boolean
+  passwordHash?: boolean
   activo?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -663,6 +703,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   email?: boolean
   nombre?: boolean
   rol?: boolean
+  passwordHash?: boolean
   activo?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -672,11 +713,12 @@ export type UserSelectScalar = {
   email?: boolean
   nombre?: boolean
   rol?: boolean
+  passwordHash?: boolean
   activo?: boolean
   createdAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "nombre" | "rol" | "activo" | "createdAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "nombre" | "rol" | "passwordHash" | "activo" | "createdAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   instructorLoans?: boolean | Prisma.User$instructorLoansArgs<ExtArgs>
   guardLoans?: boolean | Prisma.User$guardLoansArgs<ExtArgs>
@@ -698,6 +740,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     email: string
     nombre: string
     rol: string
+    passwordHash: string | null
     activo: boolean
     createdAt: Date
   }, ExtArgs["result"]["user"]>
@@ -1130,6 +1173,7 @@ export interface UserFieldRefs {
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly nombre: Prisma.FieldRef<"User", 'String'>
   readonly rol: Prisma.FieldRef<"User", 'String'>
+  readonly passwordHash: Prisma.FieldRef<"User", 'String'>
   readonly activo: Prisma.FieldRef<"User", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
 }
