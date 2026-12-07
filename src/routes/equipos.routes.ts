@@ -1,10 +1,17 @@
 import { Router } from "express";
-import { DashboardController } from "../controllers/dashboard.controller.js";
+import { authorize } from "../middlewares/auth.middleware.js";
+import { EquipoController } from "../controllers/equipos.controller.js";
+import {
+  validateEquipoPayload,
+  validateEquipoUpdatePayload
+} from "../middlewares/validateEquipo.middleware.js";
 
 const router = Router();
 
-router.get("/summary", DashboardController.getSummary);
-router.get("/rooms/:id", DashboardController.getRoomSummary);
-router.get("/incidents", DashboardController.getIncidents);
+router.get("/consulta", EquipoController.getAll);
+router.post("/registro", authorize("ADMIN"), validateEquipoPayload, EquipoController.create);
+router.get("/detalle/:id", EquipoController.getById);
+router.patch("/actualiza/:id", authorize("ADMIN"), validateEquipoUpdatePayload, EquipoController.update);
+router.patch("/traslada/:id", authorize("ADMIN"), validateEquipoUpdatePayload, EquipoController.move);
 
 export default router;

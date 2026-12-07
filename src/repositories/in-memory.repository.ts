@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import type { Entity } from '../models/entities';
-import type { Repository } from './repository';
+import type { Entity } from '../models/entities.js';
+import type { Repository } from './repository.js';
 
 export class InMemoryRepository<T extends Entity> implements Repository<T> {
   private readonly items = new Map<string, T>();
